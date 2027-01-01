@@ -5,11 +5,12 @@ Companion Android app for forwarding successful payment notifications to a Resto
 ## Build the APK with GitHub Actions
 
 1. Create a separate GitHub repository using the contents of this `restoku-listener` folder as its root. Do not upload the parent RestoKu workspace, which may contain the local POS database and uploaded files.
-2. Push to `main` or run **Build Android APK** manually from the **Actions** tab. No keystore or GitHub Secrets are required; Android Gradle Plugin signs the debug APK automatically.
-3. Download the `RestoKu-Listener.apk` artifact. It contains the debug-built APK.
-4. To distribute it through the POS server, copy the APK to `static/downloads/RestoKu-Listener.apk`. The download URL is `http://<IP-komputer>:8080/downloads/RestoKu-Listener.apk`.
+2. Add these repository Actions secrets: `ANDROID_KEYSTORE_BASE64`, `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_ALIAS`, and `ANDROID_KEY_PASSWORD`.
+3. Push to `main` or run **Build Android APK** manually from the **Actions** tab.
+4. Download the `RestoKu-Listener.apk` artifact. It contains the keystore-signed release APK.
+5. To distribute it through the POS server, copy the APK to `static/downloads/RestoKu-Listener.apk`. The download URL is `http://<IP-komputer>:8080/downloads/RestoKu-Listener.apk`.
 
-The workflow builds with JDK 17, Gradle 8.2.1, and Android SDK 34. No Android Studio is needed on the PC. Debug signing is intended for sideload testing, not Play Store distribution. A new GitHub runner may sign with a different debug key; if Android rejects an update due to a signature mismatch, uninstall the old app and install the new one. Uninstalling clears saved settings, so re-enter the endpoint and Secret Token.
+The workflow builds with JDK 17, Gradle 8.7, and Android SDK 34. No Android Studio is needed on the PC. Keep the same keystore for future updates; Android rejects updates signed with a different key. Uninstalling the old app clears saved settings, so re-enter the endpoint and Secret Token.
 
 ## Set up on Android
 
