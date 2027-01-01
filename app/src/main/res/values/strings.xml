@@ -2,7 +2,7 @@
     <string name="app_name">RestoKu Listener</string>
     <string name="intro">Meneruskan notifikasi pembayaran ke POS RestoKu melalui jaringan lokal.</string>
     <string name="endpoint_label">URL endpoint RestoKu</string>
-    <string name="endpoint_hint">http://192.168.1.10:8080/api/webhook-notif</string>
+    <string name="endpoint_hint">http://192.168.8.3:8080/api/webhook-notif</string>
     <string name="token_label">Secret Token (wajib; Webhook Secret dari Owner)</string>
     <string name="token_hint">Tidak dikirim ke layanan lain</string>
     <string name="save_settings">Simpan Pengaturan</string>
@@ -13,6 +13,6 @@
     <string name="testing_connection">Menguji koneksi…</string>
     <string name="last_status_label">Status terakhir</string>
     <string name="initial_status">Belum ada notifikasi terkirim.</string>
-    <string name="local_network_note">Pastikan HP dan komputer kasir berada di Wi-Fi yang sama. Ganti alamat IP contoh dengan IP komputer yang ditampilkan saat server RestoKu berjalan.</string>
+    <string name="local_network_note">Pastikan HP dan komputer kasir berada di Wi-Fi yang sama. Jika IP komputer berubah, masukkan IP terbaru yang ditampilkan oleh server RestoKu.</string>
     <string name="notification_listener_label">RestoKu Listener - Notifikasi Pembayaran</string>
 </resources>

@@ -6,10 +6,12 @@ import org.json.JSONObject
 
 object ListenerPreferences {
     const val DEFAULT_ENDPOINT =
-        "http://192.168.1.10:8080/api/webhook-notif"
+        "http://192.168.8.3:8080/api/webhook-notif"
 
     private const val PREFS_NAME = "restoku_listener"
     private const val KEY_ENDPOINT = "endpoint"
+    private const val LEGACY_DEFAULT_ENDPOINT =
+        "http://192.168.1.10:8080/api/webhook-notif"
     private const val KEY_TOKEN = "token"
     private const val KEY_STATUS = "last_status"
     private const val KEY_QUEUE = "pending_notifications"
@@ -19,8 +21,15 @@ object ListenerPreferences {
     private fun prefs(context: Context) =
         context.applicationContext.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
 
-    fun endpoint(context: Context): String =
-        prefs(context).getString(KEY_ENDPOINT, DEFAULT_ENDPOINT) ?: DEFAULT_ENDPOINT
+    fun endpoint(context: Context): String {
+        val preferences = prefs(context)
+        val savedEndpoint = preferences.getString(KEY_ENDPOINT, null)
+        if (savedEndpoint == LEGACY_DEFAULT_ENDPOINT) {
+            preferences.edit().putString(KEY_ENDPOINT, DEFAULT_ENDPOINT).apply()
+            return DEFAULT_ENDPOINT
+        }
+        return savedEndpoint ?: DEFAULT_ENDPOINT
+    }
 
     fun token(context: Context): String =
         prefs(context).getString(KEY_TOKEN, "") ?: ""
